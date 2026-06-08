@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C++ OOP Concepts — Study Guide</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0d0d14;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    #header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      border-bottom: 1px solid #1e3a5f;
+      padding: 20px 24px;
+      text-align: center;
+    }
+    #header .label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    #header h1 {
+      font-size: 26px;
+      font-weight: bold;
+      color: #fff;
+    }
+    #header h1 span { color: #00d4ff; }
+    #header .sub {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    /* NAV */
+    #nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 12px 16px;
+      background: #0d0d14;
+      border-bottom: 1px solid #1e293b;
+      scrollbar-width: none;
+    }
+    #nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      flex-shrink: 0;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1.5px solid #1e293b;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .nav-btn.active {
+      border-color: var(--topic-color);
+      background: color-mix(in srgb, var(--topic-color) 12%, transparent);
+      color: var(--topic-color);
+    }
+
+    /* CONTENT */
+    #content {
+      padding: 20px 16px;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .topic-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .topic-title .icon { font-size: 28px; }
+    .topic-title h2 {
+      font-size: 22px;
+      color: var(--topic-color);
+    }
+
+    /* TABS */
+    .tab-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 6px 18px;
+      border-radius: 6px;
+      border: 1.5px solid #1e293b;
+      background: transparent;
+      color: #475569;
+      cursor: pointer;
+      font-size: 11px;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      border-color: var(--topic-color);
+      background: color-mix(in srgb, var(--topic-color) 12%, transparent);
+      color: var(--topic-color);
+    }
+
+    /* OVERVIEW */
+    .definition-box {
+      background: #111827;
+      border: 1px solid color-mix(in srgb, var(--topic-color) 20%, transparent);
+      border-left: 3px solid var(--topic-color);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .definition-box .box-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--topic-color);
+      margin-bottom: 6px;
+    }
+    .definition-box p {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    .bigpicture-box {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .bigpicture-box .box-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+    .bigpicture-box p {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    .go-code-prompt {
+      text-align: center;
+      padding: 14px;
+      background: color-mix(in srgb, var(--topic-color) 5%, transparent);
+      border: 1px dashed color-mix(in srgb, var(--topic-color) 35%, transparent);
+      border-radius: 8px;
+    }
+    .go-code-prompt span { font-size: 12px; color: #475569; }
+    .go-code-prompt button {
+      background: transparent;
+      border: none;
+      color: var(--topic-color);
+      cursor: pointer;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* CODE */
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      padding: 8px 14px;
+      border-radius: 8px 8px 0 0;
+      border-bottom: 1px solid #0d0d14;
+    }
+    .code-header .clabel { font-size: 11px; color: #64748b; letter-spacing: 2px; }
+    .code-header .lang { font-size: 11px; color: #334155; }
+
+    pre.code-block {
+      margin: 0;
+      background: #0a0f1a;
+      padding: 20px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+      border-top: none;
+    }
+
+    .output-bar {
+      background: #050810;
+      border: 1px solid #1e293b;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 10px 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .output-bar .out-label {
+      font-size: 11px;
+      color: #475569;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .output-bar pre {
+      margin: 0;
+      color: #4ade80;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* PRACTICE */
+    .practice-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .practice-card {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .practice-card-body { padding: 14px 16px; }
+    .practice-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .practice-num {
+      background: var(--topic-color);
+      color: #000;
+      border-radius: 50%;
+      width: 22px; height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .practice-q {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .show-btn {
+      margin-top: 12px;
+      margin-left: 32px;
+      padding: 5px 14px;
+      background: transparent;
+      border: 1px solid color-mix(in srgb, var(--topic-color) 40%, transparent);
+      border-radius: 6px;
+      color: var(--topic-color);
+      cursor: pointer;
+      font-size: 11px;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 1px;
+    }
+    .show-btn.open {
+      background: color-mix(in srgb, var(--topic-color) 15%, transparent);
+    }
+    .solution-block {
+      border-top: 1px solid color-mix(in srgb, var(--topic-color) 25%, transparent);
+      display: none;
+    }
+    .solution-block.visible { display: block; }
+    .solution-block pre {
+      margin: 0;
+      background: #0a0f1a;
+      padding: 16px;
+      font-size: 12px;
+      color: #a5f3fc;
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+
+    /* NAV BUTTONS */
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      gap: 10px;
+    }
+    .nav-prev {
+      padding: 10px 18px;
+      background: transparent;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+    }
+    .nav-next {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--next-color, #fff) 40%, transparent);
+      background: color-mix(in srgb, var(--next-color, #fff) 12%, transparent);
+      color: var(--next-color, #fff);
+      cursor: pointer;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .spacer { height: 30px; }
+  </style>
+</head>
+<body>
+
+<div id="header">
+  <div class="label">C++ STUDY GUIDE</div>
+  <h1><span>OOP</span> Concepts</h1>
+  <div class="sub" id="sub-count"></div>
+</div>
+
+<div id="nav"></div>
+
+<div id="content"></div>
+
+<script>
+const topics = [
+  {
+    id: "classes", title: "Classes", icon: "📦", color: "#00d4ff",
+    explanation: "A class is a blueprint for creating objects. It bundles data (variables) and functions together.",
+    highLevel: "Think of a class like a cookie cutter — it defines the shape (data + behavior), and objects are the actual cookies you stamp out. Every object made from a class gets its own copy of the data but shares the same set of functions. In C++, a class uses 'public' to decide what the outside world can see and 'private' to hide internal details.",
+    code: `#include <iostream>
+using namespace std;
+
+// Define the class (the blueprint)
+class Car {
+public:               // 'public' means accessible from outside
+    string brand;     // data member: stores the car's brand
+    int speed;        // data member: stores the speed
+
+    // Member function: prints the car's info
+    void showInfo() {
+        cout << brand << " goes " << speed << " km/h" << endl;
+    }
+};
+
+int main() {
+    Car c1;               // Create an object from the class
+    c1.brand = "Toyota";  // Set its data
+    c1.speed = 120;
+    c1.showInfo();        // Call its function
+    return 0;
+}`,
+    output: "Toyota goes 120 km/h",
+    practice: [
+      { q: "Create a class `Dog` with name and breed. Add a method `bark()` that prints 'Woof! I am [name]'.", solution: `class Dog {\npublic:\n    string name, breed;\n    void bark() {\n        cout << "Woof! I am " << name << endl;\n    }\n};\n// Dog d; d.name="Rex"; d.bark();` },
+      { q: "Create a class `Rectangle` with width and height. Add a method `area()` that returns width * height.", solution: `class Rectangle {\npublic:\n    int width, height;\n    int area() {\n        return width * height;\n    }\n};` }
+    ]
+  },
+  {
+    id: "inheritance", title: "Inheritance", icon: "🧬", color: "#a78bfa",
+    explanation: "Inheritance lets a child class reuse properties and methods from a parent class. Use ':' to inherit.",
+    highLevel: "Inheritance is about reuse. Instead of rewriting shared code, a child class automatically gets everything from its parent. Think of it like a family tree — a Dog IS-AN Animal, so it already knows how to eat() without you coding that again. The child can then add its own unique behaviors on top. The colon ':' in C++ is how you say 'inherits from'.",
+    code: `#include <iostream>
+using namespace std;
+
+// Parent class (base class)
+class Animal {
+public:
+    string name;
+    void eat() {   // shared behavior all animals have
+        cout << name << " is eating." << endl;
+    }
+};
+
+// Child class inherits from Animal using ':'
+class Dog : public Animal {
+public:
+    void bark() {  // Dog's own unique behavior
+        cout << name << " says: Woof!" << endl;
+        // 'name' is inherited from Animal — no need to redefine it
+    }
+};
+
+int main() {
+    Dog d;
+    d.name = "Buddy";  // inherited data member
+    d.eat();           // inherited method from Animal
+    d.bark();          // Dog's own method
+    return 0;
+}`,
+    output: "Buddy is eating.\nBuddy says: Woof!",
+    practice: [
+      { q: "Create a `Shape` class with a `color` variable. Make a `Circle` class inherit from it and add a `draw()` method.", solution: `class Shape {\npublic:\n    string color;\n};\n\nclass Circle : public Shape {\npublic:\n    void draw() {\n        cout << "Drawing a " << color << " circle." << endl;\n    }\n};` },
+      { q: "Create a `Vehicle` class with `speed`. Make a `Bike` class that inherits it and adds a `ride()` method.", solution: `class Vehicle {\npublic:\n    int speed;\n};\n\nclass Bike : public Vehicle {\npublic:\n    void ride() {\n        cout << "Riding at " << speed << " km/h" << endl;\n    }\n};` }
+    ]
+  },
+  {
+    id: "polymorphism", title: "Polymorphism", icon: "🔀", color: "#34d399",
+    explanation: "Polymorphism means 'many forms'. The same function name behaves differently depending on the object. Uses 'virtual' keyword.",
+    highLevel: "Polymorphism means one interface, many behaviors. You call the same function (sound()) on different objects and each one responds in its own way. The 'virtual' keyword tells C++: don't decide which function to run at compile time — wait until runtime to see what the actual object is. This lets you write general code that works with any subclass, even ones you haven't written yet.",
+    code: `#include <iostream>
+using namespace std;
+
+class Animal {
+public:
+    // 'virtual' means: child classes can replace this function
+    virtual void sound() {
+        cout << "Some animal sound" << endl;
+    }
+};
+
+class Cat : public Animal {
+public:
+    // 'override' confirms we are replacing the parent's version
+    void sound() override {
+        cout << "Meow!" << endl;
+    }
+};
+
+class Dog : public Animal {
+public:
+    void sound() override {
+        cout << "Woof!" << endl;
+    }
+};
+
+int main() {
+    // Animal pointer holds a Cat — C++ calls Cat's sound()
+    Animal* a1 = new Cat();
+    // Animal pointer holds a Dog — C++ calls Dog's sound()
+    Animal* a2 = new Dog();
+
+    a1->sound();  // prints: Meow!
+    a2->sound();  // prints: Woof!
+    return 0;
+}`,
+    output: "Meow!\nWoof!",
+    practice: [
+      { q: "Create a `Shape` base class with virtual `area()`. Override it in `Square` (side²) and `Triangle` (0.5 * base * height).", solution: `class Shape {\npublic:\n    virtual float area() = 0;\n};\n\nclass Square : public Shape {\npublic:\n    float side;\n    float area() override { return side * side; }\n};\n\nclass Triangle : public Shape {\npublic:\n    float base, height;\n    float area() override { return 0.5 * base * height; }\n};` }
+    ]
+  },
+  {
+    id: "abstraction", title: "Abstraction", icon: "🎭", color: "#fb923c",
+    explanation: "Abstraction hides complex details and shows only what's necessary. Pure virtual functions (= 0) create abstract classes.",
+    highLevel: "Abstraction is about hiding the 'how' and only exposing the 'what'. When you press a TV remote, you don't care about the electronics inside — you just press a button and it works. In C++, abstract classes define what operations must exist (deposit, withdraw) without specifying how. Any class that inherits must fill in the details. You cannot create an object from an abstract class directly.",
+    code: `#include <iostream>
+using namespace std;
+
+// Abstract class — defines WHAT must be done, not HOW
+class BankAccount {
+public:
+    // '= 0' makes this pure virtual → child MUST implement it
+    virtual void deposit(int amount) = 0;
+    virtual void showBalance() = 0;
+    // Cannot create a BankAccount object directly
+};
+
+// Concrete class — provides the actual implementation
+class SavingsAccount : public BankAccount {
+    int balance = 0;
+public:
+    void deposit(int amount) override {
+        balance += amount;  // add to balance
+        cout << "Deposited: " << amount << endl;
+    }
+    void showBalance() override {
+        cout << "Balance: " << balance << endl;
+    }
+};
+
+int main() {
+    SavingsAccount acc;  // concrete class — can be instantiated
+    acc.deposit(500);
+    acc.showBalance();
+    return 0;
+}`,
+    output: "Deposited: 500\nBalance: 500",
+    practice: [
+      { q: "Create an abstract class `Appliance` with pure virtual `turnOn()`. Implement it in `Fan` and `AC`.", solution: `class Appliance {\npublic:\n    virtual void turnOn() = 0;\n};\n\nclass Fan : public Appliance {\npublic:\n    void turnOn() override {\n        cout << "Fan is spinning!" << endl;\n    }\n};\n\nclass AC : public Appliance {\npublic:\n    void turnOn() override {\n        cout << "AC is cooling!" << endl;\n    }\n};` }
+    ]
+  },
+  {
+    id: "operator-overloading", title: "Operator Overloading", icon: "➕", color: "#f472b6",
+    explanation: "You can redefine how operators (+, -, ==, etc.) work for your custom classes.",
+    highLevel: "By default, operators like + or == only work on built-in types (int, float). Operator overloading lets you teach C++ how to use those same symbols with your own classes. So instead of writing addPoints(p1, p2), you can write p1 + p2 and it just works. Internally you define a special function called 'operator+' that describes what the '+' should do.",
+    code: `#include <iostream>
+using namespace std;
+
+class Point {
+public:
+    int x, y;
+
+    // Constructor: sets x and y when object is created
+    Point(int x, int y) : x(x), y(y) {}
+
+    // Overload '+': called when you write p1 + p2
+    Point operator+(Point p) {
+        return Point(x + p.x, y + p.y);  // add coordinates
+    }
+
+    void show() {
+        cout << "(" << x << ", " << y << ")" << endl;
+    }
+};
+
+int main() {
+    Point p1(2, 3), p2(4, 1);
+    Point p3 = p1 + p2;  // calls operator+ under the hood
+    p3.show();            // (6, 4)
+    return 0;
+}`,
+    output: "(6, 4)",
+    practice: [
+      { q: "Create a `Fraction` class with numerator & denominator. Overload '+' to add two fractions.", solution: `class Fraction {\npublic:\n    int num, den;\n    Fraction operator+(Fraction f) {\n        Fraction result;\n        result.num = num * f.den + f.num * den;\n        result.den = den * f.den;\n        return result;\n    }\n};` }
+    ]
+  },
+  {
+    id: "function-overloading", title: "Function Overloading", icon: "🔁", color: "#facc15",
+    explanation: "Same function name, different parameters. C++ picks the right one based on arguments passed.",
+    highLevel: "Function overloading lets you use the same function name for different jobs, as long as the parameters differ. C++ looks at what arguments you pass and picks the right version automatically at compile time. It's cleaner than naming functions add_int, add_float, add_three — you just call add() and C++ figures out which one to run.",
+    code: `#include <iostream>
+using namespace std;
+
+// Version 1: two integers
+int add(int a, int b) {
+    return a + b;
+}
+
+// Version 2: two floats (different parameter types)
+float add(float a, float b) {
+    return a + b;
+}
+
+// Version 3: three integers (different number of parameters)
+int add(int a, int b, int c) {
+    return a + b + c;
+}
+
+int main() {
+    cout << add(2, 3) << endl;        // calls version 1 → 5
+    cout << add(1.5f, 2.5f) << endl;  // calls version 2 → 4
+    cout << add(1, 2, 3) << endl;     // calls version 3 → 6
+    return 0;
+}`,
+    output: "5\n4\n6",
+    practice: [
+      { q: "Write overloaded `multiply()` functions: one for 2 ints, one for 3 ints, one for 2 doubles.", solution: `int multiply(int a, int b) { return a * b; }\nint multiply(int a, int b, int c) { return a * b * c; }\ndouble multiply(double a, double b) { return a * b; }` }
+    ]
+  },
+  {
+    id: "friend-function", title: "Friend Function", icon: "🤝", color: "#38bdf8",
+    explanation: "A friend function can access private members of a class even though it's not a member itself.",
+    highLevel: "Normally, private data in a class is locked — only the class itself can touch it. A friend function is an exception: it lives outside the class but is granted special access to private members. You declare it inside the class using the 'friend' keyword. Use it when an external function genuinely needs to read private data, but making that data public would be a bad design choice.",
+    code: `#include <iostream>
+using namespace std;
+
+class Box {
+private:
+    int volume;   // private — normally no outside access
+public:
+    Box(int v) : volume(v) {}  // constructor sets volume
+
+    // Grant showVolume access to private members
+    friend void showVolume(Box b);
+};
+
+// Defined OUTSIDE the class, but can read 'volume'
+void showVolume(Box b) {
+    // Allowed because it's declared as a friend inside Box
+    cout << "Volume: " << b.volume << endl;
+}
+
+int main() {
+    Box b(50);      // volume = 50
+    showVolume(b);  // friend function reads private data
+    return 0;
+}`,
+    output: "Volume: 50",
+    practice: [
+      { q: "Create a `Student` class with a private `grade`. Write a friend function `printGrade(Student s)` that prints it.", solution: `class Student {\nprivate:\n    int grade;\npublic:\n    Student(int g) : grade(g) {}\n    friend void printGrade(Student s);\n};\n\nvoid printGrade(Student s) {\n    cout << "Grade: " << s.grade << endl;\n}` }
+    ]
+  },
+  {
+    id: "composition", title: "Composition", icon: "🧩", color: "#4ade80",
+    explanation: "Composition means a class contains objects of other classes as members ('has-a' relationship).",
+    highLevel: "Composition models a 'has-a' relationship — a Car HAS an Engine, a Person HAS an Address. Instead of inheriting, you place one object inside another as a member variable. This is often preferred over inheritance because it's more flexible: you can swap out the inner object without changing the outer class. The rule of thumb: use inheritance for IS-A, use composition for HAS-A.",
+    code: `#include <iostream>
+using namespace std;
+
+// A standalone class
+class Engine {
+public:
+    int horsepower;
+    void start() {
+        cout << "Engine started!" << endl;
+    }
+};
+
+// Car CONTAINS an Engine — this is composition
+class Car {
+public:
+    Engine engine;  // Engine object is a member of Car
+    string brand;
+
+    void drive() {
+        engine.start();  // delegate to the Engine object
+        cout << brand << " is moving!" << endl;
+    }
+};
+
+int main() {
+    Car c;
+    c.brand = "BMW";
+    c.engine.horsepower = 300;  // access the inner object
+    c.drive();
+    return 0;
+}`,
+    output: "Engine started!\nBMW is moving!",
+    practice: [
+      { q: "Create an `Address` class with city & country. Create a `Person` class that HAS an Address.", solution: `class Address {\npublic:\n    string city, country;\n};\n\nclass Person {\npublic:\n    string name;\n    Address addr;  // composition\n    void show() {\n        cout << name << " lives in " << addr.city << endl;\n    }\n};` }
+    ]
+  },
+  {
+    id: "file-handling", title: "File Handling", icon: "📁", color: "#e879f9",
+    explanation: "C++ can read/write files using fstream. Use ofstream to write, ifstream to read.",
+    highLevel: "File handling lets your program talk to the hard drive — saving data that outlives the program and reading it back later. C++ uses streams for this: ofstream (output file stream) for writing, ifstream (input file stream) for reading. Think of a stream like a pipe: you pour data in on one end and it flows to/from the file. Always close the file when done to flush the data properly.",
+    code: `#include <iostream>
+#include <fstream>   // needed for file stream classes
+using namespace std;
+
+int main() {
+    // --- WRITING ---
+    ofstream outFile("notes.txt");      // open/create file for writing
+    outFile << "Hello, File!" << endl;  // write a line
+    outFile << "Line 2" << endl;
+    outFile.close();                    // always close when done
+
+    // --- READING ---
+    ifstream inFile("notes.txt");    // open for reading
+    string line;
+    while (getline(inFile, line)) {  // read one line at a time
+        cout << line << endl;
+    }
+    inFile.close();
+    return 0;
+}`,
+    output: "Hello, File!\nLine 2",
+    practice: [
+      { q: "Write a program that saves your name and age to a file called 'info.txt', then reads and prints it.", solution: `ofstream out("info.txt");\nout << "Name: Ali" << endl;\nout << "Age: 20" << endl;\nout.close();\n\nifstream in("info.txt");\nstring line;\nwhile(getline(in, line))\n    cout << line << endl;\nin.close();` }
+    ]
+  },
+  {
+    id: "templates", title: "Templates", icon: "🧪", color: "#f87171",
+    explanation: "Templates let you write one function or class that works with any data type.",
+    highLevel: "Templates let you write a function or class once and have it work with any data type. Without templates, you'd need to write getMax_int, getMax_float, getMax_char separately. With templates, you write it once using a placeholder type 'T', and C++ generates the correct version automatically at compile time based on what you pass in. It's the foundation of generic programming.",
+    code: `#include <iostream>
+using namespace std;
+
+// 'typename T' is a placeholder for any data type
+template <typename T>
+T getMax(T a, T b) {
+    return (a > b) ? a : b;  // return whichever is greater
+}
+
+int main() {
+    // C++ picks the right version based on the arguments
+    cout << getMax(3, 7) << endl;       // T = int    → 7
+    cout << getMax(3.5, 2.1) << endl;   // T = double → 3.5
+    cout << getMax('a', 'z') << endl;   // T = char   → z
+    return 0;
+}`,
+    output: "7\n3.5\nz",
+    practice: [
+      { q: "Write a template function `printPair(T a, T b)` that prints both values on one line.", solution: `template <typename T>\nvoid printPair(T a, T b) {\n    cout << a << " and " << b << endl;\n}\n// printPair(1, 2);     → 1 and 2\n// printPair(1.5, 3.5); → 1.5 and 3.5` }
+    ]
+  },
+  {
+    id: "exception-handling", title: "Exception Handling", icon: "⚠️", color: "#fb923c",
+    explanation: "Handle runtime errors gracefully using try, catch, and throw — instead of crashing.",
+    highLevel: "Programs can fail at runtime — dividing by zero, file not found, invalid input. Without exception handling, the program just crashes. With it, you wrap risky code in a 'try' block, and if something goes wrong you 'throw' an error signal. A 'catch' block then catches it and handles it gracefully. Think of try-catch like a safety net under a tightrope walker.",
+    code: `#include <iostream>
+using namespace std;
+
+int divide(int a, int b) {
+    if (b == 0)
+        throw "Division by zero!";  // signal that something went wrong
+    return a / b;                   // only reached if b != 0
+}
+
+int main() {
+    try {
+        // 'try': run code that might fail
+        cout << divide(10, 2) << endl;  // fine → prints 5
+        cout << divide(5, 0) << endl;   // throws! jumps to catch
+    }
+    catch (const char* e) {
+        // 'catch': handle the error instead of crashing
+        cout << "Error: " << e << endl;
+    }
+    return 0;
+}`,
+    output: "5\nError: Division by zero!",
+    practice: [
+      { q: "Write a function `getElement(int arr[], int size, int i)` that throws an exception if index i is out of bounds.", solution: `int getElement(int arr[], int size, int i) {\n    if (i < 0 || i >= size)\n        throw "Index out of bounds!";\n    return arr[i];\n}\n\n// try { getElement(arr, 5, 10); }\n// catch(const char* e) { cout << e; }` }
+    ]
+  }
+];
+
+// ── State ──────────────────────────────────────────────
+let activeId = topics[0].id;
+let activeTab = "overview";
+const solutionState = {};
+
+// ── Helpers ────────────────────────────────────────────
+function setColor(color) {
+  document.documentElement.style.setProperty('--topic-color', color);
+}
+
+function render() {
+  const topic = topics.find(t => t.id === activeId);
+  const idx   = topics.findIndex(t => t.id === activeId);
+  setColor(topic.color);
+
+  // sub count
+  document.getElementById('sub-count').textContent =
+    `${topics.length} topics · Explanations · Commented code · Practice`;
+
+  // nav
+  const nav = document.getElementById('nav');
+  nav.innerHTML = topics.map(t => `
+    <button class="nav-btn ${t.id === activeId ? 'active' : ''}"
+      style="--topic-color:${t.color}"
+      onclick="switchTopic('${t.id}')">
+      ${t.icon} ${t.title}
+    </button>
+  `).join('');
+
+  // content
+  const prev = topics[idx - 1];
+  const next = topics[idx + 1];
+
+  document.getElementById('content').innerHTML = `
+    <div class="topic-title">
+      <span class="icon">${topic.icon}</span>
+      <h2>${topic.title}</h2>
+    </div>
+
+    <div class="tab-row">
+      <button class="tab-btn ${activeTab === 'overview' ? 'active' : ''}"
+        onclick="switchTab('overview')">🧠 Concept</button>
+      <button class="tab-btn ${activeTab === 'code' ? 'active' : ''}"
+        onclick="switchTab('code')">💻 Code</button>
+    </div>
+
+    ${activeTab === 'overview' ? renderOverview(topic) : renderCode(topic)}
+
+    <div class="nav-row">
+      ${prev
+        ? `<button class="nav-prev" onclick="switchTopic('${prev.id}')">← ${prev.icon} ${prev.title}</button>`
+        : `<div></div>`}
+      ${next
+        ? `<button class="nav-next" style="--next-color:${next.color}" onclick="switchTopic('${next.id}')">${next.icon} ${next.title} →</button>`
+        : `<div></div>`}
+    </div>
+    <div class="spacer"></div>
+  `;
+}
+
+function renderOverview(topic) {
+  return `
+    <div class="definition-box">
+      <div class="box-label">DEFINITION</div>
+      <p>💡 ${topic.explanation}</p>
+    </div>
+    <div class="bigpicture-box">
+      <div class="box-label">BIG PICTURE</div>
+      <p>${topic.highLevel}</p>
+    </div>
+    <div class="go-code-prompt">
+      <span>Ready to see it in action? </span>
+      <button onclick="switchTab('code')">View the code example →</button>
+    </div>
+  `;
+}
+
+function renderCode(topic) {
+  const practiceHTML = topic.practice.map((p, i) => {
+    const key = `${topic.id}-${i}`;
+    const open = solutionState[key];
+    return `
+      <div class="practice-card">
+        <div class="practice-card-body">
+          <div class="practice-row">
+            <div class="practice-num">${i + 1}</div>
+            <p class="practice-q">${p.q}</p>
+          </div>
+          <button class="show-btn ${open ? 'open' : ''}" onclick="toggleSolution('${key}')">
+            ${open ? '▲ HIDE' : '▼ SHOW SOLUTION'}
+          </button>
+        </div>
+        <div class="solution-block ${open ? 'visible' : ''}">
+          <pre><code>${escHtml(p.solution)}</code></pre>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div>
+      <div class="code-header">
+        <span class="clabel">EXAMPLE CODE</span>
+        <span class="lang">C++</span>
+      </div>
+      <pre class="code-block"><code>${escHtml(topic.code)}</code></pre>
+      <div class="output-bar">
+        <span class="out-label">OUTPUT:</span>
+        <pre>${escHtml(topic.output)}</pre>
+      </div>
+    </div>
+    <div class="practice-label">✏️ PRACTICE PROBLEMS</div>
+    ${practiceHTML}
+  `;
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ── Actions ────────────────────────────────────────────
+function switchTopic(id) {
+  activeId  = id;
+  activeTab = 'overview';
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  render();
+}
+
+function toggleSolution(key) {
+  solutionState[key] = !solutionState[key];
+  render();
+}
+
+// ── Boot ───────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
